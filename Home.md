@@ -2,7 +2,7 @@
 
 Estou criando esse documento contendo guias de instalação e utilização dos principais programas utilizados na astronomia com ambiente Linux.
 
-Minha proposta é viabilizar o aprendizado de Astronomia sem qualquer encargo, utilizarei o Linux por ser um sistema operacional robusto e Livre.
+Minha proposta é viabilizar o aprendizado de Astronomia sem qualquer encargo. Utilizarei o Linux por ser um sistema operacional robusto e Livre.
 
 Esse documento vai ser distribuído sobre a licença [BSD-3](https://pt.wikipedia.org/wiki/Licen%C3%A7a_BSD), dando-lhe total liberdade de utilização e reutilização.
 
