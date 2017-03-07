@@ -9,7 +9,7 @@
 ### Dependências
 
 Antes de iniciar a instalação será necessário instalar todas as dependências.
-Os pacotes abaixo são descritos no documento oficial de instalação do HEASoft na sessão [BUILDING AND INSTALLING HEASOFT](https://heasarc.nasa.gov/lheasoft/install.html).
+Os pacotes abaixo são descritos no documento oficial de instalação do HEASoft na sessão ![BUILDING AND INSTALLING HEASOFT](https://heasarc.nasa.gov/lheasoft/install.html).
 
 ```sh
 sudo apt-get update
