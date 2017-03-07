@@ -23,7 +23,8 @@ sudo apt-get install xorg-dev \
                      gfortran \
                      perl     \
                      perl-modules-5.22 \
-                     libncurses5-dev
+                     libncurses5-dev   \
+                     python-dev
 ```
 
 > No modulo `perl-modules-5.22` a versão pode ser diferente, para verificar a versão do Perl basta usar o comando `perl --version` na data de hoje 07/03/2017 no Ubuntu 16.04 a versão é **v5.22.1**. Você também pode utilizar a tecla TAB ao digitar `perl-modules-TAB` para autocompletar.
@@ -40,6 +41,24 @@ lrwxrwxrwx 1 root root    5 Dez 18 11:02 /usr/bin/gcc -> gcc-5
 lrwxrwxrwx 1 root root   10 Fev 11  2016 /usr/bin/gfortran -> gfortran-5
 -rwxr-xr-x 1 root root 1,9M Mar 13  2016 /usr/bin/perl
 ```
+
+
 ### Download
 
-Após instalar todas as dependências
+Após instalar todas as dependências e certifica-se de que todas foram instaladas e estão funcionando será necessário fazer o download do HEASoft.
+
+Acessando esse [link](https://heasarc.nasa.gov/lheasoft/download.html) você será direcionado para página de Download do HEASoft, no primeiro contato a página pode parecer um pouco confusa. 
+
+Antes de iniciar o Download vamos criar um ambiente organizado para não nos perder.
+
+* Crie uma pasta no seu diretório HOME e dê um nome sugestivo ex: astronomia, pode ser via Terminal (`mkdir ~/astronomia/`) ou usando o gerenciador de arquivos no modo gráfico.
+
+* Dentro dessa pasta crie outra pasta chamada **compactados** (`mkdir ~/astronomia/compactados`).
+
+A página está dividida em três passo: tipo de pacote (código fonte ou binário), download e instalação.
+
+1. **STEP 1 - Select the type of software:** Clique sobre o **Source Code**, ira aparecer uma lista de sistemas operacionais, selecione o que está utilizando, nesse caso é o Ubuntu, não vai influenciar em nada é apenas para estatísticas de utilização.
+
+2. **STEP 2 - Download the desired packages:** O site informa que é possível selecionar uma lista de pacotes e missões, porém essa funcionalidade está instável, então recomendo baixar a versão completa de 3GB. Existe uma versão menor que não incluí o [Xspec](https://heasarc.nasa.gov/lheasoft/xanadu/xspec/index.html) e teria 345MB, mas essa versão também está indisponível nesse momento. Para efetuar o download podemos usar o terminal com o comando `wget --continue http://heasarc.gsfc.nasa.gov/FTP/software/lheasoft/release/heasoft-6.20src.tar.gz` dessa forma o download não será interrompido caso ocorra algum erro durante o download (o site é muito lento e caí constantemente, é recomendado usar essa opção ou algum gerenciador de downloads).
+
+3. **STEP 3 - Install the software:** Nessa sessão você vai encontrar instruções de falhas conhecidas, instalação e instruções. Esse manual é baseado nos documentos [HEASoft installation guide](https://heasarc.nasa.gov/lheasoft/install.html) e [PC Linux - Ubuntu (or other Debian-based Linux)](https://heasarc.nasa.gov/lheasoft/ubuntu.html) dessa sessão.
