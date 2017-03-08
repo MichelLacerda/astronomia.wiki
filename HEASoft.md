@@ -93,7 +93,17 @@ cd descompactados/heasoft-6.20/BUILD_DIR
 ```
 
 ```sh
-make
+make > build.log
 ```
-> o comando `make` pode ser utilizado com parâmetro j (jobs) seguido de um numero que corresponde ao numero de processo paralelos ao compilar o pacote, reduzindo o tempo de espera, porém pode apresentar erros não esperados. Ex: `make -j4` 
+> O comando `make` pode ser utilizado com parâmetro j (jobs) seguido de um numero que corresponde ao numero de processo paralelos ao compilar o pacote, reduzindo o tempo de espera, porém pode apresentar erros não esperados. Ex: `make -j4`.
 
+> Após concluir o comando `make > build.log` será criado um arquivo com nome de **build.log** que contem todo o processo de construção do pacote, antes de dar continuidade na instalação sugiro que leia o arquivo e certifique-se de que nenhum erro ocorreu durante a construção. Caso tenha encontrado algum erro, não prossiga com a instalação até resolver o problema.
+
+```sh
+make install
+```
+
+Se tudo ocorreu bem HEASoft estará instalado na pasta **$HOME/astronomia/heasoft** será necessário fazer algumas configurações que serão descritas no próximo passo.
+
+### Configuração
+ 
