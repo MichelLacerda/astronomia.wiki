@@ -49,11 +49,11 @@ Após instalar todas as dependências e certifica-se de que todas foram instalad
 
 Antes de iniciar o Download vamos criar um ambiente organizado para não nos perder.
 
-* Crie uma pasta no seu diretório HOME e dê um nome sugestivo ex: astronomia, pode ser via Terminal (`mkdir ~/astronomia/`) ou usando o gerenciador de arquivos no modo gráfico.
+* Crie uma pasta no seu diretório HOME e dê um nome sugestivo ex: astronomia, pode ser via Terminal (`mkdir $HOME/astronomia/`) ou usando o gerenciador de arquivos no modo gráfico.
 
 * Dentro dessa pasta crie outras duas pastas chamadas **compactados** e **descompactados**.
 ```sh
-mkdir ~/astronomia/{compactados,descompactados}
+mkdir $HOME/astronomia/{compactados,descompactados}
 ```
 
 Acessando esse [link](https://heasarc.nasa.gov/lheasoft/download.html) você será direcionado para página de Download do HEASoft, no primeiro contato a página pode parecer um pouco confusa. 
@@ -71,6 +71,8 @@ A página está dividida em três passos: tipo de pacote (código fonte ou biná
 
 Após concluir o download copie o arquivo para pasta que criamos no passo anterior (~/astronomia/compactados).
 
+Os passos a seguir estão descritos na sessão [STEP-BY-STEP INSTALLATION INSTRUCTIONS](https://heasarc.nasa.gov/lheasoft/install.html).
+
 Abra o Terminal e navegue até a pasta onde encontra-se a seus arquivos compactados: 
 ```sh
 cd ~/astronomia
@@ -87,7 +89,11 @@ cd descompactados/heasoft-6.20/BUILD_DIR
 ```
 
 ```sh
-./configure --prefix=$HOME/astronomia/nasa
-
+./configure --prefix=$HOME/astronomia/heasoft
 ```
+
+```sh
+make
+```
+> o comando `make` pode ser utilizado com parâmetro j (jobs) seguido de um numero que corresponde ao numero de processo paralelos ao compilar o pacote, reduzindo o tempo de espera, porém pode apresentar erros não esperados. Ex: `make -j4` 
 
