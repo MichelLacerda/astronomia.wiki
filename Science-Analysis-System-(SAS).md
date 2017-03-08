@@ -13,12 +13,33 @@ Uma descrição completa dos requisitos para instalação pode ser encontrada na
 
 > [SCIENCE MISSIONS](https://www.cosmos.esa.int/) > XMM-NewtonData Analysis > Download and Install SAS > SAS Requirements
 
+```sh
+sudo apt-get update
+sudo apt-get dist-upgrade
+sudo apt-get install wcstools grace
+```
+> Dica: não use o comando `sudo apt-get upgrade` e sim `dist-upgrade`.
 
-tar xfv compactados/sas_16.0.0-Ubuntu16.04-64.tgz -C descompactados/sas
+Vamos precisar baixar e instalar o [[SAOImage-DS9]].
+
+Para testar se todas as dependencias estão instaladas podemos rodar o comando abaixo
+```sh
+ls -lha /usr/bin/{imwcs,grace,perl} $HOME/astronomia/ds9/ds9
+```
+e a saída deve ser mais ou menos assim:
+```sh
+-rwxr-xr-x 1 USER   USER    22M Nov 15 17:16 /home/USER/astronomia/ds9/ds9
+lrwxrwxrwx 1 root   root      7 Jan 28  2016 /usr/bin/grace -> xmgrace
+-rwxr-xr-x 1 root   root    27K Fev 14  2016 /usr/bin/imwcs
+-rwxr-xr-x 1 root   root   1,9M Mar 13  2016 /usr/bin/perl
+```
 
 ### Download
 
-Presumindo que você já tenha instalado e configurado o [[HEASoft|internal-ref]], vamos baixar e mover SAS para pasta `$HOME/astronomia/compactados`. 
+Presumindo que você já tenha instalado e configurado o [[HEASoft|internal-ref]], vamos baixar e mover SAS para pasta:
+```SH
+$HOME/astronomia/compactados
+```
 
 > [SCIENCE MISSIONS](https://www.cosmos.esa.int/) > XMM-NewtonData Analysis > Download and Install SAS > [SAS Download](https://www.cosmos.esa.int/web/xmm-newton/sas-download)
 
@@ -41,7 +62,16 @@ wget --continue ftp://legacy.gsfc.nasa.gov/xmm/software/sas/16.0.0/Linux/Ubuntu1
 ```
 > o arquivo possui 1.1 GB	
 
+Vamos criar uma pasta chamada `sas` dentro do diretório `astronomia/descompactados` pois o mesmo gera vários arquivos ao descompactar.
 
+```sh
+mkdir -pv $HOME/astronomia/descompactados/sas/
+```
+
+Agora vamos descompactar o arquivo:
+```sh
+tar xfv $HOME/astronomia/compactados/sas_16.0.0-Ubuntu16.04-64.tgz -C $HOME/astronomia/descompactados/sas/
+```
 
 ### Instalação
 
