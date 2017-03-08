@@ -144,3 +144,5 @@ XSPEC12>
 ```
 > Podemos também testar o PGPLOT digitando o comando `cpd /xs` no shell do XSpec.
 > Para sair digite `quit`.
+
+_Para liberar espaço e fazer uma instalação limpa, podemos excluir o conteúdo da pasta `$HOME/astronomia/descompactados` após concluir todo o processo._
