@@ -106,4 +106,41 @@ make install
 Se tudo ocorreu bem HEASoft estará instalado na pasta **$HOME/astronomia/heasoft** será necessário fazer algumas configurações que serão descritas no próximo passo.
 
 ### Configuração
- 
+
+Nessa parte faremos a configuração do HEASoft, como estamos utilizando o Ubuntu 16.04 LTS vou assumir que não tenham alterado **bash** do seus sistema, então seu arquivo de configuração deverá ser `$HOME/.bashrc`.
+
+> Caso tenha alterado para ZSH o arquivo correspondente é `$HOME/.zshrc`.
+
+Para editar o RC podemos utilizar qualquer editor de texto, vou usar o GEdit, que é padrão do Ubuntu com interface Unity.
+
+> Caso utilize o Kubuntu o editor de texto padrão é o `kate`.
+
+```sh
+gedit $HOME/.bashrc
+```
+
+E vamos adicionar as seguintes instruções no final do arquivo.
+
+```sh
+export HEADAS=$HOME/astronomia/heasoft/x86_64-unknown-linux-gnu-libc2.23/
+    . $HEADAS/headas-init.sh
+```
+
+Para atualizar o bashrc na janela atual do terminal vamos utilizar o comando `source`.
+
+```sh
+source $HOME/.bashrc
+```
+
+Em seguida digite o comando `xspec` no Terminal e se tudo estiver certo o resultado será próximo da mensagem abaixo.
+
+```sh
+Creating a $HOME/.xspec directory for you
+
+                XSPEC version: 12.9.1
+        Build Date/Time: Tue Mar  7 22:17:53 2017
+
+XSPEC12>
+```
+> Podemos também testar o PGPLOT digitando o comando `cpd /xs` no shell do XSpec.
+> Para sair digite `quit`.
