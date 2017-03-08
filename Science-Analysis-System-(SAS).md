@@ -1,2 +1,47 @@
-Download
-![FTP](https://github.com/MichelLacerda/astronomia/blob/master/imgs/ubuntu_1604_ftp_connect.png)
+### Ubuntu 16.04
+
+* **Versão:** 16.0.0
+* **Sistema Operacional:** Ubuntu 16.04.2 LTS
+* **Dependências:** Perl >= 5.22.2, DS9 >= 7.5, Grace >= 5.1.25, [[HEASoft|internal-ref]] >= 6.20, WCSTools >= 3.9.4
+* **Disco:** Aproximadamente 3 GB
+
+***
+
+### Dependências
+
+Uma descrição completa dos requisitos para instalação pode ser encontrada na sessão do [XMM-Newton](https://www.cosmos.esa.int/web/xmm-newton/sas-requirements)
+
+> [SCIENCE MISSIONS](https://www.cosmos.esa.int/) > XMM-NewtonData Analysis > Download and Install SAS > SAS Requirements
+
+
+tar xfv compactados/sas_16.0.0-Ubuntu16.04-64.tgz -C descompactados/sas
+
+### Download
+
+Presumindo que você já tenha instalado e configurado o [[HEASoft|internal-ref]], vamos baixar e mover SAS para pasta `$HOME/astronomia/compactados`. 
+
+> [SCIENCE MISSIONS](https://www.cosmos.esa.int/) > XMM-NewtonData Analysis > Download and Install SAS > [SAS Download](https://www.cosmos.esa.int/web/xmm-newton/sas-download)
+
+Vamos descer até a sessão **LINUX 64-BIT (X86_64)** e optar pelo arquivo **sas_16.0.0-Ubuntu16.04-64.tgz** para o sistema operacional **Ubuntu16.04.1LTS**.
+
+Ao clicar sobre o link de download do arquivo você será redirecionado para uma página contendo um formulário, este formulário é apenas para estatística, não influência no download.
+
+Após preencher todos os dados do formulário você será redirecionado para uma página que contem alguns links:
+
+* _ftp area - Não funciona_
+* _XMM-Newton Guest Observer Facility - Artigo sobre a missão_
+* [mirror site](ftp://legacy.gsfc.nasa.gov/xmm/software/sas/) - ESSE FUNCIONA :+1:
+
+Vamos navegar até encontrar o arquivo desejado:
+> /sas/16.0.0/Linux/Ubuntu16.04/sas_16.0.0-Ubuntu16.04-64.tgz
+
+Para baixar podemos usar o `wget` ou qualquer outro gerenciador de downloads:
+```sh
+wget --continue ftp://legacy.gsfc.nasa.gov/xmm/software/sas/16.0.0/Linux/Ubuntu16.04/sas_16.0.0-Ubuntu16.04-64.tgz
+```
+> o arquivo possui 1.1 GB	
+
+
+
+### Instalação
+
