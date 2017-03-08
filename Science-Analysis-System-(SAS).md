@@ -99,14 +99,14 @@ Vamos acessar a pasta de instalação do SAS e fazer alguns ajustes:
 ```sh
 $HOME/astronomia/sas/xmmsas_20170112_1337
 
-cp setsas.sh sas-init.sh
+cp setsas.sh initsas.sh
 ```
 > o arquivo que devemos trabalhar é de extensão `.sh` e não `.csh`.
 
 E vamos editar esse arquivo criado com qualquer editor de texto, no caso do Ubuntu com Unity é GEdit e no Kubuntu é Kate:
 
 ```sh
-gedit sas-init.sh
+gedit initsas.sh
 ```
 
 Vamos precisar adicionar algumas variáveis de ambiente ao final do arquivo, você encontra a lista com todas no [LINK](https://xmm-tools.cosmos.esa.int/external/sas/current/doc/idxEnvironments.html) disponibilizado pelo ESA
@@ -125,23 +125,4 @@ export GRACE_HOME=/usr/bin/grace # https://linux.die.net/man/1/gracebat
 export SAS_ODF=$HOME/astronomia/sas/odf # Observation Data Files 
 export SAS_CCF=ccf.cif # Current Calibration File https://xmm-tools.cosmos.esa.int/external/sas/current/doc/cal/node4.html#418
 env | grep SAS
-```
-
-Agora vamos copiar o arquivo `sas-init.sh` para `sas-import.sh` e adicionar duas linhas ao final que serão responsáveis pela importação dos arquivos CCF e ODF.
-
-> Deverá ser executado apenas uma vez.
-
-```sh
-cp $HOME/astronomia/sas/xmmsas_20170112_1337/sas-init.sh $HOME/astronomia/sas/xmmsas_20170112_1337/sas-import.sh
-
-# https://xmm-tools.cosmos.esa.int/external/xmm_user_support/documentation/sas_usg/USG/cifbuild.html
-echo "cifbuild" >> $HOME/astronomia/sas/xmmsas_20170112_1337/sas-import.sh
-
-# https://xmm-tools.cosmos.esa.int/external/xmm_user_support/documentation/sas_usg/USG/odfingest.html
-echo "odfingest" >> $HOME/astronomia/sas/xmmsas_20170112_1337/sas-import.sh
-```
-
-Na primeira execução vamos rodar o comando `sas-import.sh` nos demais podemos usar o `sas-ìnit.sh`:
-```sh
-bash $HOME/astronomia/sas/xmmsas_20170112_1337/sas-import.sh
 ```
