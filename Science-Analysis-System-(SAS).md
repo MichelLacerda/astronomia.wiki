@@ -11,7 +11,7 @@
 
 Uma descrição completa dos requisitos para instalação pode ser encontrada na sessão do [XMM-Newton](https://www.cosmos.esa.int/web/xmm-newton/sas-requirements)
 
-> [SCIENCE MISSIONS](https://www.cosmos.esa.int/) > XMM-NewtonData Analysis > Download and Install SAS > SAS Requirements
+> Caminho: [SCIENCE MISSIONS](https://www.cosmos.esa.int/) > XMM-NewtonData Analysis > Download and Install SAS > SAS Requirements
 
 ```sh
 sudo apt-get update
@@ -36,12 +36,12 @@ lrwxrwxrwx 1 root   root      7 Jan 28  2016 /usr/bin/grace -> xmgrace
 
 ### Download
 
-Presumindo que você já tenha instalado e configurado o [[HEASoft|internal-ref]], vamos baixar e mover SAS para pasta:
+Presumindo que você já tenha instalado e configurado o [[HEASoft|internal-ref]], vamos baixar e mover o SAS para pasta:
 ```SH
 $HOME/astronomia/compactados
 ```
 
-> [SCIENCE MISSIONS](https://www.cosmos.esa.int/) > XMM-NewtonData Analysis > Download and Install SAS > [SAS Download](https://www.cosmos.esa.int/web/xmm-newton/sas-download)
+> Caminho: [SCIENCE MISSIONS](https://www.cosmos.esa.int/) > XMM-Newton > Data Analysis > Download and Install SAS > [SAS Download](https://www.cosmos.esa.int/web/xmm-newton/sas-download)
 
 Vamos descer até a sessão **LINUX 64-BIT (X86_64)** e optar pelo arquivo **sas_16.0.0-Ubuntu16.04-64.tgz** para o sistema operacional **Ubuntu16.04.1LTS**.
 
@@ -77,5 +77,52 @@ tar xfv $HOME/astronomia/compactados/sas_16.0.0-Ubuntu16.04-64.tgz -C $HOME/astr
 
 Para instalar o SAS vamos acessar a pasta para onde descompactamos todos os arquivos:
 ```sh
-cd $HOME/astronomia/descompactados/sas
+cd $HOME/astronomia/sas
+```
+e rodamos o comando de instalação:
+```sh
+./install.sh
+```
+> Este procedimento é automático e pode demorar um pouco, durante o processo de instalação o SAS verifica se você possui todos os componentes necessários, caso falte alguma configuração ele ira informar.
+> Se tudo ocorrer bem a mensagem será `Installation successful !`.
+
+Após após completar a instalação o SAS remove os arquivos utilizados durante a instalação deixando apanas uma pasta que pode variar de acordo com cada versão, no meu caso e nessa data o nome da pasta é `xmmsas_20170112_1337`. O caminho completo então seria:
+
+```sh
+$HOME/astronomia/sas/xmmsas_20170112_1337
+```
+
+### Configuração
+
+
+Vamos acessar a pasta de instalação do SAS e fazer alguns ajustes:
+```sh
+$HOME/astronomia/sas/xmmsas_20170112_1337
+
+cp setsas.sh sas-init.sh
+```
+> o arquivo que devemos trabalhar é de extensão `.sh` e não `.csh`.
+
+E vamos editar esse arquivo criado com qualquer editor de texto, no caso do Ubuntu com Unity é GEdit e no Kubuntu é Kate:
+
+```sh
+gedit sas-init.sh
+```
+
+Vamos precisar adicionar algumas variáveis de ambiente ao final do arquivo, você encontra a lista com todas no [LINK](https://xmm-tools.cosmos.esa.int/external/sas/current/doc/idxEnvironments.html) disponibilizado pelo ESA
+
+> Caminho: [SCIENCE MISSIONS](https://www.cosmos.esa.int/) > XMM-NewtonData Analysis > How to use SAS > [SAS on-line doc](https://xmm-tools.cosmos.esa.int/external/sas/current/doc/idxEnvironments.html) >> Environments.
+
+É de extrema importância que leiam essa lista de Variáveis e entendam o que cada uma delas representa:
+
+```sh
+export SAS_CCFPATH=$HOME/astronomia/sas/ccf # https://xmm-tools.cosmos.esa.int/external/sas/current/doc/cal/node4.html#431
+export SAS_IMAGEVIEWER=$HOME/astronomia/ds9/ds9 # http://www.mpe.mpg.de/xray/wave/xmm/cookbook/EPIC_PN/simple_image.html
+export SAS_MEMORY_MODEL=high # https://xmm-tools.cosmos.esa.int/external/sas/current/doc/dal/node9.html#5847
+export SAS_VERBOSITY=5 # https://xmm-tools.cosmos.esa.int/external/sas/current/doc/edetect_stack/node6.html#2385
+export XPA_METHOD=local # http://hea-www.harvard.edu/saord/xpa/method.html
+export GRACE_HOME=/usr/bin/grace # https://linux.die.net/man/1/gracebat
+export SAS_ODF=$HOME/astronomia/sas/odf # Observation Data Files 
+export SAS_CCF=ccf.cif # Current Calibration File https://xmm-tools.cosmos.esa.int/external/sas/current/doc/cal/node4.html#418
+env | grep SAS
 ```
