@@ -2,7 +2,7 @@
 
 * **Versão:** 6.20
 * **Sistema Operacional:** Ubuntu 16.04.2 LTS
-* **Dependências:** Perl >= 5.6.0, X11, Make, C, C++, GFortran
+* **Dependências:** Perl >= 5.6.0, X11, Make, C, C++, GFortran, Python, NCURSES
 * **Disco:** 12GB (_apesar do site informar 2GB o arquivo compactado possuí 3GB e descompactado 7.1GB_)
 
 ***
