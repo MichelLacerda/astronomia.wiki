@@ -62,16 +62,20 @@ wget --continue ftp://legacy.gsfc.nasa.gov/xmm/software/sas/16.0.0/Linux/Ubuntu1
 ```
 > o arquivo possui 1.1 GB	
 
-Vamos criar uma pasta chamada `sas` dentro do diretório `astronomia/descompactados` pois o mesmo gera vários arquivos ao descompactar.
+Vamos criar uma pasta chamada `sas` dentro do diretório `$HOME/astronomia/` pois o mesmo gera vários arquivos ao descompactar.
 
 ```sh
-mkdir -pv $HOME/astronomia/descompactados/sas/
+mkdir -pv $HOME/astronomia/sas/
 ```
 
 Agora vamos descompactar o arquivo:
 ```sh
-tar xfv $HOME/astronomia/compactados/sas_16.0.0-Ubuntu16.04-64.tgz -C $HOME/astronomia/descompactados/sas/
+tar xfv $HOME/astronomia/compactados/sas_16.0.0-Ubuntu16.04-64.tgz -C $HOME/astronomia/sas
 ```
 
 ### Instalação
 
+Para instalar o SAS vamos acessar a pasta para onde descompactamos todos os arquivos:
+```sh
+cd $HOME/astronomia/descompactados/sas
+```
