@@ -113,7 +113,7 @@ Vamos precisar adicionar algumas variáveis de ambiente ao final do arquivo, voc
 
 > Caminho: [SCIENCE MISSIONS](https://www.cosmos.esa.int/) > XMM-NewtonData Analysis > How to use SAS > [SAS on-line doc](https://xmm-tools.cosmos.esa.int/external/sas/current/doc/idxEnvironments.html) >> Environments.
 
-É de extrema importância que leiam essa lista de Variáveis e entendam o que cada uma delas representa:
+É de extrema importância que leiam essa lista de Variáveis e entendam o que cada uma delas representa, coloquei links de referência para cada uma delas:
 
 ```sh
 export SAS_CCFPATH=$HOME/astronomia/sas/ccf # https://xmm-tools.cosmos.esa.int/external/sas/current/doc/cal/node4.html#431
@@ -125,4 +125,23 @@ export GRACE_HOME=/usr/bin/grace # https://linux.die.net/man/1/gracebat
 export SAS_ODF=$HOME/astronomia/sas/odf # Observation Data Files 
 export SAS_CCF=ccf.cif # Current Calibration File https://xmm-tools.cosmos.esa.int/external/sas/current/doc/cal/node4.html#418
 env | grep SAS
+```
+
+Agora vamos copiar o arquivo `sas-init.sh` para `sas-import.sh` e adicionar duas linhas ao final que serão responsáveis pela importação dos arquivos CCF e ODF.
+
+> Deverá ser executado apenas uma vez.
+
+```sh
+cp $HOME/astronomia/sas/xmmsas_20170112_1337/sas-init.sh $HOME/astronomia/sas/xmmsas_20170112_1337/sas-import.sh
+
+# https://xmm-tools.cosmos.esa.int/external/xmm_user_support/documentation/sas_usg/USG/cifbuild.html
+echo "cifbuild" >> $HOME/astronomia/sas/xmmsas_20170112_1337/sas-import.sh
+
+# https://xmm-tools.cosmos.esa.int/external/xmm_user_support/documentation/sas_usg/USG/odfingest.html
+echo "odfingest" >> $HOME/astronomia/sas/xmmsas_20170112_1337/sas-import.sh
+```
+
+Na primeira execução vamos rodar o comando `sas-import.sh` nos demais podemos usar o `sas-ìnit.sh`:
+```sh
+bash $HOME/astronomia/sas/xmmsas_20170112_1337/sas-import.sh
 ```
