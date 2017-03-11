@@ -2,7 +2,7 @@
 
 * **Versão:** 16.0.0
 * **Sistema Operacional:** Ubuntu 16.04.2 LTS
-* **Dependências:** Perl >= 5.22.2, DS9 >= 7.5, Grace >= 5.1.25, [[HEASoft|internal-ref]] >= 6.20, WCSTools >= 3.9.4
+* **Dependências:** Perl >= 5.22.2, DS9 >= 7.5, Grace >= 5.1.25, [HEASoft](https://github.com/MichelLacerda/astronomia/wiki/HEASoft) >= 6.20, WCSTools >= 3.9.4
 * **Disco:** Aproximadamente 3 GB
 
 ***
